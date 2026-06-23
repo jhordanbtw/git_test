@@ -1,0 +1,27 @@
+services:
+  web:
+    build: .
+    container_name: git_test_web
+    ports:
+      - "8080:80"
+
+  sonarqube:
+    image: sonarqube:community
+    container_name: git_test_sonarqube
+    ports:
+      - "9000:9000"
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+
+  sonar-scanner:
+    image: sonarsource/sonar-scanner-cli
+    container_name: git_test_sonar_scanner
+    profiles:
+      - scan
+    depends_on:
+      - sonarqube
+    environment:
+      SONAR_HOST_URL: "http://sonarqube:9000"
+      SONAR_TOKEN: "${SONAR_TOKEN}"
+    volumes:
+      - .:/usr/src

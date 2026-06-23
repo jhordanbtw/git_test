@@ -1,0 +1,13 @@
+.git
+.scannerwork
+node_modules
+vendor
+.env
+
+
+cat > .dockerignore <<'EOF'
+.git
+.scannerwork
+node_modules
+vendor
+.env
